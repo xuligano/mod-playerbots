@@ -5,6 +5,8 @@
  */
 
 #include "PlayerbotAIConfig.h"
+#include "DBCStores.h"
+#include "WorldConfig.h"
 #include "BisListMgr.h"
 #include "Config.h"
 #include "NewRpgInfo.h"

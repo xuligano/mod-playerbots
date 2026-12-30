@@ -27,6 +27,8 @@
 #include "WorldPacket.h"
 #include <stack>
 #include <unordered_set>
+#include "DBCStores.h"
+#include "WorldConfig.h"
 
 class Action;
 class AiObjectContext;

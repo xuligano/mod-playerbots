@@ -15,6 +15,7 @@
 #include "SpellMgr.h"
 #include "Unit.h"
 #include "Value.h"
+#include "SpellInfo.h"
 
 namespace ai::buff
 {

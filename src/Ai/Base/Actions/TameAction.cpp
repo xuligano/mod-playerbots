@@ -19,6 +19,7 @@
 #include <random>
 #include <set>
 #include <sstream>
+#include "SpellInfo.h"
 
 bool IsExoticPet(CreatureTemplate const* creature)
 {

@@ -9,6 +9,9 @@
 #include "Player.h"
 #include "SpellMgr.h"
 #include "World.h"
+#include "WorldConfig.h"
+#include "DBCStores.h"
+#include "SpellInfo.h"
 
 uint32 TalentSpec::TalentListEntry::tabPage() const
 {

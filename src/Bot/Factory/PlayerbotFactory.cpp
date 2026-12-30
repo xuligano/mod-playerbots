@@ -5,6 +5,7 @@
  */
 
 #include "PlayerbotFactory.h"
+#include "WorldConfig.h"
 #include "SpellHistory.h"
 #include "PlayerbotsDatabase.h"
 #include "AccountMgr.h"
@@ -168,10 +169,10 @@ bool HasCreatureSpawnRow(uint32 entry)
         {
             CreatureData const& data = itr.second;
             entries.insert(data.id);
-            if (data.id2)
-                entries.insert(data.id2);
-            if (data.id3)
-                entries.insert(data.id3);
+            if (SpawnEntryList const* list = sObjectMgr->GetSpawnEntries(data.type, data.spawnId))
+                for (SpawnEntryChoice const& choice : *list)
+                    if (choice.entry)
+                        entries.insert(choice.entry);
         }
         return entries;
     }();

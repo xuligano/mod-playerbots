@@ -8,6 +8,7 @@
 #include "ArenaTeam.h"
 #include "Event.h"
 #include "Playerbots.h"
+#include "Battleground.h"
 
 bool PetitionSignAction::Execute(Event event)
 {

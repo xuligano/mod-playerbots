@@ -5,6 +5,7 @@
  */
 
 #include "XpGainAction.h"
+#include "WorldConfig.h"
 #include "BroadcastHelper.h"
 #include "Event.h"
 #include "GuildMgr.h"

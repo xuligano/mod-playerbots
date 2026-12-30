@@ -5,9 +5,11 @@
  */
 
 #include "RandomPlayerbotMgr.h"
+#include "WorldConfig.h"
 #include "PlayerbotsDatabase.h"
 #include "AiFactory.h"
 #include "Battleground.h"
+#include "CharacterCache.h"
 #include "BattlegroundMgr.h"
 #include "Cell.h"
 #include "CellImpl.h"

@@ -5,6 +5,7 @@
  */
 
 #include "TravelMgr.h"
+#include "WorldConfig.h"
 #include "QuestLevelRules.h"
 #include "AreaDefines.h"
 #include "CellImpl.h"

@@ -5,9 +5,11 @@
  */
 
 #include "PlayerbotSecurity.h"
+#include "WorldConfig.h"
 #include "LFGMgr.h"
 #include "PlayerbotAIConfig.h"
 #include "Playerbots.h"
+#include "CharacterCache.h"
 
 PlayerbotSecurity::PlayerbotSecurity(Player* const bot) : bot(bot)
 {

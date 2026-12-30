@@ -11,6 +11,8 @@
 #include "Player.h"
 #include "PlayerbotAIConfig.h"
 #include "ServerFacade.h"
+#include "ObjectAccessor.h"
+#include "Bag.h"
 
 Unit* HealthValue::GetTarget()
 {

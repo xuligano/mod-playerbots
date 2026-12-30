@@ -15,6 +15,7 @@
 #include "Playerbots.h"
 #include "RandomItemMgr.h"
 #include "ServerFacade.h"
+#include "CharacterCache.h"
 
 char* strstri(char const* str1, char const* str2);
 

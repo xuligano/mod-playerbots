@@ -1,3 +1,4 @@
+#include <algorithm>
 /*
  * This file is part of the mod-playerbots module for AzerothCore. See AUTHORS file for Copyright
  * information; released under GNU GPL v2 license, redistribute/modify under version 2 of the License,
@@ -10,6 +11,7 @@
 #include "Playerbots.h"
 #include "SharedValueContext.h"
 #include <array>
+#include "ObjectMgr.h"
 
 // What kind of a relation does this entry have with this quest.
 entryQuestRelationMap EntryQuestRelationMapValue::Calculate()
@@ -62,11 +64,19 @@ void FindQuestObjectData::GetObjectiveEntries()
     relationMap = GAI_VALUE(entryQuestRelationMap, "entry quest relation");
 }
 
-// Every entry a spawn point can hold: the base from `creature`, plus up to two
-// `creature_multispawn` alternates rolled between on respawn. 0 = no alternate.
-static std::array<uint32, 3> SpawnEntries(CreatureData const& creData)
+// Every entry a spawn point can hold: the base from `creature`, plus the alternates
+// configured in the spawn entry list (ObjectMgr::GetSpawnEntries).
+static std::vector<uint32> SpawnEntries(CreatureData const& creData)
 {
-    return { creData.id, creData.id2, creData.id3 };
+    std::vector<uint32> entries;
+    entries.push_back(creData.id);
+    if (SpawnEntryList const* list = sObjectMgr->GetSpawnEntries(creData.type, creData.spawnId))
+        for (SpawnEntryChoice const& choice : *list)
+            if (choice.entry)
+                entries.push_back(choice.entry);
+    std::sort(entries.begin(), entries.end());
+    entries.erase(std::unique(entries.begin(), entries.end()), entries.end());
+    return entries;
 }
 
 // Data worker. Checks for a specific creature what quest they are needed for and puts them in the proper place in the

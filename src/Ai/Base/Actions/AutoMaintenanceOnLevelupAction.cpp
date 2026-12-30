@@ -5,6 +5,7 @@
  */
 
 #include "AutoMaintenanceOnLevelupAction.h"
+#include "SpellInfo.h"
 #include "BroadcastHelper.h"
 #include "PlayerbotAIConfig.h"
 #include "PlayerbotFactory.h"

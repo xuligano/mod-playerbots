@@ -14,6 +14,7 @@
 #include <optional>
 #include <unordered_map>
 #include <vector>
+#include "SpellInfo.h"
 
 // Blessing spell-id registry: every rank of every blessing keyed by id, plus per-(category,
 // variant) ascending rank chains, built once.  Lets callers map an aura's spell id to its

@@ -10,6 +10,7 @@
 #include "PvpValues.h"
 #include "ServerFacade.h"
 #include "Vehicle.h"
+#include "Battleground.h"
 
 bool NearestEnemyPlayersValue::AcceptUnit(Unit* unit)
 {
